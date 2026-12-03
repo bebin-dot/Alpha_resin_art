@@ -290,7 +290,7 @@ export function CheckoutClient() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
+      <div className="mx-auto my-10 max-w-xl rounded-3xl border border-white/25 bg-[#FAF8F5]/92 px-4 py-16 text-center shadow-2xl backdrop-blur-md sm:px-6">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F3EFE8] text-[#0F5E63]">
           <ShoppingBag className="h-7 w-7" />
         </div>
@@ -312,7 +312,7 @@ export function CheckoutClient() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto my-6 max-w-7xl rounded-3xl border border-white/25 bg-[#FAF8F5]/92 px-4 py-8 shadow-2xl backdrop-blur-md sm:px-6 lg:px-8 lg:py-12">
       <Link
         href="/shop"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] hover:text-[#0F5E63]"

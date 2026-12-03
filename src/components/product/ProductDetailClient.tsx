@@ -276,7 +276,7 @@ export function ProductDetailClient({
   )}`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pt-10 lg:pb-16">
+    <div className="mx-auto my-6 max-w-7xl rounded-3xl border border-white/25 bg-[#FAF8F5]/92 px-4 pt-6 pb-28 shadow-2xl backdrop-blur-md sm:px-6 lg:px-8 lg:pt-10 lg:pb-16">
       {/* Breadcrumbs */}
       <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[#78716C]">
         <Link href="/" className="hover:text-[#0F5E63]">

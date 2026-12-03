@@ -37,7 +37,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF8F5] text-[#1C1917]">
+      <body className="relative min-h-full flex flex-col bg-[#0B0D0F] text-[#1C1917]">
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/site-background.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/40 to-black/70"
+        />
         <CartProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>

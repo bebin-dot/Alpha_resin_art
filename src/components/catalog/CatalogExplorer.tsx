@@ -345,7 +345,7 @@ export function CatalogExplorer({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto my-6 max-w-7xl rounded-3xl border border-white/25 bg-[#FAF8F5]/92 px-4 py-8 shadow-2xl backdrop-blur-md sm:px-6 lg:px-8 lg:py-12">
       {/* Header */}
       <div className="border-b border-[#E7E1D6] pb-6">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#78716C]">

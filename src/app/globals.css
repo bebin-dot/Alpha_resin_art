@@ -37,7 +37,7 @@ html {
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background-color: #0b0d0f;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
