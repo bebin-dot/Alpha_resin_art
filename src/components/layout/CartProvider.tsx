@@ -3,9 +3,10 @@
 import React, { createContext, useContext, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Minus, Plus, ShoppingBag, Trash2, X, ShieldCheck, ArrowRight } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2, X, ShieldCheck, ArrowRight, MessageCircle } from "lucide-react";
 import { CartItem } from "@/types/store";
 import { formatINR } from "@/lib/format";
+import { buildQuickBagWhatsAppUrl } from "@/lib/whatsapp";
 
 interface CartContextValue {
   items: CartItem[];
@@ -14,9 +15,10 @@ interface CartContextValue {
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
-  addItem: (item: Omit<CartItem, "id">) => void;
+  addItem: (item: Omit<CartItem, "id">, openDrawer?: boolean) => void;
   updateQuantity: (id: string, delta: number) => void;
   removeItem: (id: string) => void;
+  clearCart: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -74,7 +76,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
   const [isOpen, setIsOpen] = useState(false);
 
-  const addItem = (incoming: Omit<CartItem, "id">) => {
+  const addItem = (incoming: Omit<CartItem, "id">, openDrawer = true) => {
     const signature = [
       incoming.productId,
       incoming.selectedSize,
@@ -94,7 +96,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         )
       : [...current, { ...incoming, id: signature }];
     writeCart(next);
-    setIsOpen(true);
+    if (openDrawer) {
+      setIsOpen(true);
+    }
   };
 
   const updateQuantity = (id: string, delta: number) => {
@@ -106,6 +110,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const removeItem = (id: string) => {
     writeCart(getCartSnapshot().filter((i) => i.id !== id));
+  };
+
+  const clearCart = () => {
+    writeCart([]);
   };
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -123,6 +131,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         addItem,
         updateQuantity,
         removeItem,
+        clearCart,
       }}
     >
       {children}
@@ -278,24 +287,25 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 </div>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-[#78716C]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#0F5E63]" />
-                  Razorpay UPI, Cards, Net Banking &amp; COD at checkout (Phase 2)
+                  Order details &amp; price are sent straight to WhatsApp (+91 93842 91622)
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2.5">
-                  <Link
-                    href="/shop"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-center rounded-full border border-[#E7E1D6] px-4 py-3 text-xs font-semibold text-[#1C1917] transition hover:bg-[#F3EFE8]"
+                  <a
+                    href={buildQuickBagWhatsAppUrl(items, subtotal)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-center gap-1.5 rounded-full border border-[#0F5E63] px-3 py-3 text-xs font-semibold text-[#0F5E63] transition hover:bg-[#0F5E63]/5"
                   >
-                    Continue Shopping
-                  </Link>
-                  <button
-                    type="button"
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Quick WhatsApp
+                  </a>
+                  <Link
+                    href="/checkout"
                     onClick={() => setIsOpen(false)}
                     className="flex items-center justify-center gap-1.5 rounded-full bg-[#0F5E63] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#093E42]"
-                    title="Full Razorpay Checkout arrives in Phase 2"
                   >
-                    Checkout Ready · Phase 2
-                  </button>
+                    Checkout <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             )}

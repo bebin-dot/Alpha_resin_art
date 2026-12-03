@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   Camera,
   Check,
@@ -149,6 +150,7 @@ export function ProductDetailClient({
   relatedProducts: Product[];
 }) {
   const { addItem } = useCart();
+  const router = useRouter();
 
   // Media gallery state
   const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0);
@@ -228,25 +230,32 @@ export function ProductDetailClient({
     reader.readAsDataURL(file);
   };
 
+  const buildSelectedCartItem = () => ({
+    productId: product.id,
+    slug: product.slug,
+    name: product.name,
+    image: product.images[0],
+    unitPrice: finalUnitPrice,
+    quantity: 1,
+    selectedSize,
+    selectedColor,
+    selectedShape,
+    customization: product.customizable
+      ? {
+          customText: customText.trim() || undefined,
+          customDate: customDate.trim() || undefined,
+          referencePhotoName: referencePhotoName || undefined,
+        }
+      : undefined,
+  });
+
   const handleAddToBag = () => {
-    addItem({
-      productId: product.id,
-      slug: product.slug,
-      name: product.name,
-      image: product.images[0],
-      unitPrice: finalUnitPrice,
-      quantity: 1,
-      selectedSize,
-      selectedColor,
-      selectedShape,
-      customization: product.customizable
-        ? {
-            customText: customText.trim() || undefined,
-            customDate: customDate.trim() || undefined,
-            referencePhotoName: referencePhotoName || undefined,
-          }
-        : undefined,
-    });
+    addItem(buildSelectedCartItem(), true);
+  };
+
+  const handleBuyNow = () => {
+    addItem(buildSelectedCartItem(), false);
+    router.push("/checkout");
   };
 
   const handleCopyShareLink = async () => {
@@ -625,7 +634,7 @@ export function ProductDetailClient({
             </button>
             <button
               type="button"
-              onClick={handleAddToBag}
+              onClick={handleBuyNow}
               className="rounded-full bg-[#0F5E63] py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#093E42]"
             >
               Buy Now · {formatINR(finalUnitPrice)}
@@ -885,7 +894,7 @@ export function ProductDetailClient({
             </button>
             <button
               type="button"
-              onClick={handleAddToBag}
+              onClick={handleBuyNow}
               className="rounded-full bg-[#0F5E63] px-5 py-2.5 text-xs font-semibold text-white shadow-sm"
             >
               Buy Now
