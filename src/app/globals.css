@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf8f5;
+  --bg-surface: #f3efe8;
+  --bg-card: #ffffff;
+  --ink-primary: #1c1917;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --accent-teal: #0f5e63;
+  --accent-teal-dark: #093e42;
+  --accent-gold: #c59b43;
+  --accent-gold-soft: #f4ebd4;
+  --accent-amethyst: #4d2948;
+  --border-subtle: #e7e1d6;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-teal: var(--accent-teal);
+  --color-teal-dark: var(--accent-teal-dark);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --color-amethyst: var(--accent-amethyst);
+  --color-line: var(--border-subtle);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Subtle glossy sheen for resin product cards */
+.resin-gloss {
+  position: relative;
+  overflow: hidden;
+}
+
+.resin-gloss::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .resin-gloss::after,
+.resin-gloss:hover::after {
+  transform: translateX(110%);
+}
+
+/* Hide scrollbars cleanly on horizontal mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
